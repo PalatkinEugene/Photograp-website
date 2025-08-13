@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Елегантна галерея фотографа</title>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<header>
+  <div class="container">
+     <h1 class="header-title">OLEKSANDRA KOVALENKO</h1>
+    <p>Professional photographer and artist</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#about" class="active">About me</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contacts</a>
+</nav>
+
+<main>
+  <section id="about">
+    <div class="container">
+      <img src="img/woman.jpg" alt="Фото автора" />
+    <div>
+      <h2>Hello, I'm Oleksandra</h2>
+      <p>I am passionate about the art of photography, combining technique and emotion to create images that tell stories. Each frame is a piece of the soul and a moment captured forever.</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+           
+      <div class="container">
+          <h2 class="gallery-title">Gallery of my works</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="img/Photo 1.png" alt="Фото 1"></div>
+      <div class="gallery-item"><img src="img/Photo 2.png" alt="Фото 2"></div>
+      <div class="gallery-item"><img src="img/Photo 3.png" alt="Фото 3"></div>
+      <div class="gallery-item"><img src="img/Photo 4.png" alt="Фото 4"></div>
+      <div class="gallery-item"><img src="img/Photo 5.png" alt="Фото 5"></div>
+      <div class="gallery-item"><img src="img/Photo 6.png" alt="Фото 6"></div>
+    </div>
+      </div>
+    
+  </section>
+
+  <section id="contact">
+    <h2>Contact me</h2>
+    <p>Email: <a href="mailto:alex.kovalenko@example.com">alex.kovalenko@example.com</a></p>
+    <p>Instagram: <a href="https://instagram.com/mygallery" target="_blank">@mygallery</a></p>
+  </section>
+</main>
+
+<!-- Модальне вікно для перегляду фото -->
+<div class="modal" id="modal">
+  <span class="modal-close" id="modal-close">&times;</span>
+  <img src="" alt="Велике фото" id="modal-img" />
+</div>
+
+<script>
+
+  const galleryItems = document.querySelectorAll('.gallery-item img');
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modal-img');
+  const modalClose = document.getElementById('modal-close');
+
+  galleryItems.forEach(img => {
+    img.addEventListener('click', () => {
+      modal.classList.add('active');
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+    });
+  });
+
+  modalClose.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+
+  modal.addEventListener('click', e => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+    }
+  });
+
+  // Активна навігація
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
